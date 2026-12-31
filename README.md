@@ -1,44 +1,37 @@
-﻿# HR Attrition — Data Cleaning & Preprocessing Pipeline
+﻿# HR Attrition Data Cleaning
 
-Turns a messy synthetic HR dataset (13,000 rows × 18 columns) into a validated, analysis-ready CSV.
+Practice project using a synthetic HR dataset with 13,000 rows and 18 columns.
+The raw file is messy, so the main work here is cleaning it, checking the result,
+and doing a quick EDA.
 
-## Problem
-The raw file mixes categorical spellings (`fm`, `fmale`, `FEMALE`), salary formats (`25,000`, `$25000`, `57.0k`, `TBD`), date formats (`2021/01/11`, `27-Jun-2011`, `10-29-2016`, `--`), and hidden missing tokens (`--`, `NULL`, `N/A`, `na`).
+## What is messy in the raw data
 
-## Dataset
-`data/raw/hr_attrition_messy.csv` — synthetic, safe to commit. Column dictionary in `data/README.md`.
+- Categorical columns have many spellings: `fm`, `fmale`, `FEMALE` for Gender;
+  `YES`, `Yes`, `Stayed`, `Left` for Attrition.
+- Salary is mixed: `25,000`, `$25000`, `57.0k`, and a few `TBD`.
+- Hire_Date has several formats: `2021/01/11`, `27-Jun-2011`, `10-29-2016`, and `--`.
+- Some missing values are hidden as `--`, `NULL`, `N/A`, or `na`.
+- Age has non-numeric junk in a few rows.
 
-## Project Structure
-```
-hr-attrition-analysis/
-├── data/          # raw + processed datasets
-├── notebooks/     # exploratory analysis
-├── src/           # reusable cleaning code
-├── scripts/       # CLI entrypoint
-├── tests/         # unit tests
-├── outputs/       # figures + quality reports
-└── docs/          # cleaning decisions log
-```
+## Files
+
+- `data/raw/hr_attrition_messy.csv` - original file. I do not edit this.
+- `data/processed/hr_attrition_clean.csv` - cleaned output.
+- `notebooks/01_data_profiling.ipynb` - checks on the raw file.
+- `notebooks/02_data_cleaning.ipynb` - cleaning steps.
+- `notebooks/03_exploratory_analysis.ipynb` - charts and findings.
+- `src/cleaning.py` - small helpers used in notebooks.
+- `docs/cleaning_log.md` - notes on what I changed and why.
 
 ## Setup
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-```
 
-## Usage
-*To be added on Day 6 — `python scripts/run_pipeline.py`*
+I use VS Code and a local virtual environment.
 
-## Results
-*To be added on Day 5 — before/after summary + figures.*
+1. Create the venv: `python -m venv .venv`
+2. Activate: `.venv\Scripts\activate`
+3. Install packages: `pip install -r requirements.txt`
+4. Open the notebook and pick the `.venv` kernel.
 
-## Cleaning Decisions
-See `docs/cleaning_log.md`.
+## Status
 
-## Limitations
-- Synthetic data; findings may not generalize.
-- No modeling — cleaning + light EDA only.
-
-## License
-MIT (added Day 7).
+Still in progress. I will update results after the cleaning and EDA notebooks are done.
